@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarti Agarwal - Resume</title>
+    <style>
+        :root {
+            --primary-color: #0f172a; /* Deep Dark Blue */
+            --secondary-color: #1e293b; /* Medium Dark Blue */
+            --accent-color: #2563eb; /* Vibrant Blue */
+            --text-main: #334155; /* Slate Gray for text */
+            --text-light: #64748b; /* Lighter text for secondary info */
+            --bg-light: #f8fafc; /* Subtle off-white background */
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-top: 60px; /* Space for fixed navbar */
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #93c5fd;
+        }
+
+        /* --- PAGE LAYOUT --- */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 2rem auto;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            flex: 1;
+            max-width: 300px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+            text-align: center;
+        }
+
+        .profile-placeholder {
+            width: 130px;
+            height: 130px;
+            background-color: #e2e8f0;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-weight: bold;
+            border: 3px solid var(--accent-color);
+        }
+
+        .sidebar h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .contact-links {
+            text-align: left;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--secondary-color);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-item a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- MAIN SECTION --- */
+        .main-content {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .objective-text {
+            font-style: italic;
+            color: var(--text-main);
+        }
+
+        /* Tables styling */
+        .responsive-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .responsive-table th, .responsive-table td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .responsive-table th {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Timeline styling for activities */
+        .activity-list {
+            list-style-type: none;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .activity-list li {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .activity-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            position: absolute;
+            left: -1.5rem;
+            top: -0.2rem;
+        }
+
+        /* INTERACTIVE SKILLS SECTION */
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            color: var(--text-main);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-badge {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                max-width: 100%;
+                position: relative;
+                top: 0;
+            }
+            .navbar {
+                justify-content: center;
+                padding: 0;
+            }
+            .navbar a {
+                margin: 0 0.75rem;
+                font-size: 0.85rem;
+            }
+            .responsive-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#objective">Objective</a>
+        <a href="#qualifications">Qualifications</a>
+        <a href="#skills">Skills</a>
+        <a href="#activities">Activities</a>
+    </nav>
+
+    <div class="container">
+        
+        <aside class="sidebar">
+            <div class="profile-placeholder">Photo</div>
+            <h1>Aarti Agarwal</h1>
+            <p>Chartered Accountant Aspirant</p>
+            
+            <div class="contact-links">
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <a href="mailto:aartiagarwal0228@gmail.com">aartiagarwal0228@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Phone</strong>
+                    <a href="tel:+919694834371">+91 9694834371</a>
+                </div>
+                <div class="contact-item">
+                    <strong>LinkedIn</strong>
+                    <a href="https://www.linkedin.com/in/aarti-agarwal" target="_blank">Aarti Agarwal</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Location</strong>
+                    <span>Jodhpur, Rajasthan - 342008</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="objective" class="card">
+                <h2>Career Objective</h2>
+                <p class="objective-text">
+                    Driven CA aspirant, seeking articleship to gain hands-on experience in audit, taxation, and financial management. Ready to contribute with a strong work ethic and enthusiasm for learning. Committed to building practical skills for a successful chartered accountancy career.
+                </p>
+            </section>
+
+            <section id="qualifications" class="card">
+                <h2>Professional Qualifications</h2>
+                <table class="responsive-table">
+                    <thead>
+                        <tr>
+                            <th>Institute</th>
+                            <th>Exams</th>
+                            <th>Attempt</th>
+                            <th>Marks</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ICAI</td>
+                            <td>Intermediate Group 1</td>
+                            <td>May 2024</td>
+                            <td>217/300</td>
+                            <td>Exemption (60+) in 2 subjects</td>
+                        </tr>
+                        <tr>
+                            <td>ICAI</td>
+                            <td>Intermediate Group 2</td>
+                            <td>September 2024</td>
+                            <td>213/300</td>
+                            <td>Exemption (60+) in all subjects</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 style="margin-top: 2rem;">Academic Qualifications</h2>
+                <table class="responsive-table">
+                    <thead>
+                        <tr>
+                            <th>Examination</th>
+                            <th>Institute</th>
+                            <th>Board/University</th>
+                            <th>Year</th>
+                            <th>Percentage/Division</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>B.COM (Acc. Hons.)</td>
+                            <td>Jai Narain Vyas University, Jodhpur</td>
+                            <td>Rajasthan University</td>
+                            <td>2020-2023</td>
+                            <td>First Division</td>
+                        </tr>
+                        <tr>
+                            <td>Class XII</td>
+                            <td>Sri Aurobindo, Jodhpur</td>
+                            <td>CBSE</td>
+                            <td>2020</td>
+                            <td>88%</td>
+                        </tr>
+                        <tr>
+                            <td>Class X</td>
+                            <td>Sri Aurobindo, Jodhpur</td>
+                            <td>CBSE</td>
+                            <td>2018</td>
+                            <td>89%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="skills" class="card">
+                <h2>Technical & Professional Skills</h2>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1rem;">Filter skills based on proficiency levels:</p>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterSkills('all')">All Skills</button>
+                    <button class="filter-btn" onclick="filterSkills('advanced')">Advanced / Core</button>
+                    <button class="filter-btn" onclick="filterSkills('intermediate')">Intermediate / Basic</button>
+                </div>
+
+                <div class="skills-grid" id="skillsContainer">
+                    <div class="skill-badge" data-level="advanced">Accounting Standards</div>
+                    <div class="skill-badge" data-level="advanced">Auditing Standards</div>
+                    <div class="skill-badge" data-level="advanced">Tax Laws</div>
+                    <div class="skill-badge" data-level="advanced">Company Law</div>
+                    <div class="skill-badge" data-level="intermediate">MS Excel</div>
+                    <div class="skill-badge" data-level="intermediate">MS Word</div>
+                    <div class="skill-badge" data-level="intermediate">MS PowerPoint</div>
+                    <div class="skill-badge" data-level="intermediate">Canva</div>
+                    <div class="skill-badge" data-level="intermediate">Digital Marketing</div>
+                    <div class="skill-badge" data-level="intermediate">ICITSS & Orientation</div>
+                </div>
+            </section>
+
+            <section id="activities" class="card">
+                <h2>Academic & Extra-Curricular Activities</h2>
+                <ul class="activity-list">
+                    <li>Recognized as the <strong>"Best Spokesperson"</strong> during the orientation programme of ICAI.</li>
+                    <li>Selected as the <strong>Sports Captain</strong> in school, showcasing leadership and team-building skills.</li>
+                    <li>Completed a certified course in <strong>Excel for Beginners</strong> (2024).</li>
+                    <li>Completed a certified course of <strong>Digital Marketing</strong> (2021).</li>
+                    <li>Awarded <strong>"All-Rounder Student"</strong> recognition.</li>
+                </ul>
+
+                <h2 style="margin-top: 2rem;">Personal Insights</h2>
+                <p style="margin-bottom: 0.5rem;"><strong>Linguistic Proficiency:</strong> English and Hindi</p>
+                <p style="margin-bottom: 0.5rem;"><strong>Hobbies:</strong> Reading novels, Art and Craft, Content writing.</p>
+                <p><strong>Key Qualities:</strong> Willingness to learn, perseverant, attention to detail, goal-oriented, problem-solving, dedicated, good communication, and leadership skills.</p>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function filterSkills(level) {
+            // Update active button status
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter the badges
+            const badges = document.querySelectorAll('.skill-badge');
+            badges.forEach(badge => {
+                if (level === 'all') {
+                    badge.style.display = 'block';
+                } else {
+                    if (badge.getAttribute('data-level') === level) {
+                        badge.style.display = 'block';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
